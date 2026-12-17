@@ -36,22 +36,26 @@ class MLDSATests(unittest.TestCase):
         self.assertEqual(z.shape, (N,))
         self.assertIn(c, [-1, 1])
 
-    def test_modified_signature(self):
+    
+    def test_modified_signature_out_of_bounds(self):
         A, s, t = generate_keys()
         message = "Test message"
         z, c = sign(A, s, message)
-
 
         z[0] = B + ETA + 1
 
         self.assertFalse(verify(A, t, message, z, c))
 
-    def test_modified_signature(self):
+
+    def test_modified_signature_invalid(self):
         A, s, t = generate_keys()
         message = "Test message"
         z, c = sign(A, s, message)
+
         z[0] += 1
-        self.assertIsInstance(verify(A, t, message, z, c), (bool, np.bool_))
+
+        self.assertFalse(verify(A, t, message, z, c))
+
 
     def test_rejection_bound(self):
         A, s, t = generate_keys()
